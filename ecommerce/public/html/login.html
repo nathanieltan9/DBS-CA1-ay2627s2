@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – HydroMax Shop</title>
+  <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body class="auth-page" data-page="login">
+  <main id="main" class="page-wrapper auth-layout">
+    <div class="auth-brand">
+      <div class="auth-brand-icon" data-icon="drop"></div>
+      <h1>HydroMax Shop</h1>
+      <p class="brand-tagline">Premium Stainless Steel Bottles</p>
+    </div>
+
+    <div class="card auth-form-side auth-form-wrap" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Welcome Back</h2>
+      <p class="card-subtitle auth-subtitle">Sign in to your account</p>
+
+      <div id="message" hidden></div>
+
+      <form id="loginForm" class="form-stack">
+        <div class="form-group field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" maxlength="50" placeholder="Enter your username" required />
+        </div>
+        <div class="form-group field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="icon-button" data-password-toggle="password" aria-label="Show password" aria-pressed="false"><span data-icon="eye"></span></button>
+          </div>
+        </div>
+        <button type="submit" id="loginBtn" class="btn-primary button button-primary button-wide">
+          <span>Sign in</span>
+        </button>
+      </form>
+
+      <p class="register-link auth-switch">
+        New to HydroMax? <a href="/auth/register">Create an account</a>
+      </p>
+    </div>
+
+  </main>
+  <script src="/js/site.js" defer></script>
+  <script src="/js/login.js" defer></script>
+</body>
+</html>

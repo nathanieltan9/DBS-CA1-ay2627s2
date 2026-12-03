@@ -18,31 +18,31 @@ app.use("/api/product", productRoutes);
 
 // Serve HTML pages
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "auth", "login", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "login.html"));
 });
 app.get("/auth/login", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "auth", "login", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "login.html"));
 });
 app.get("/auth/register", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "auth", "register", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "register.html"));
 });
 app.get("/product/retrieve", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "product", "retrieve", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "products.html"));
 });
 app.get("/review/create", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "review", "create", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "createReview.html"));
 });
 app.get("/review/retrieve/all", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "review", "retrieve", "all", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "myReviews.html"));
 });
 app.get("/review/update", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "review", "update", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "updateReview.html"));
 });
 app.get("/review/delete", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "review", "delete", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "deleteReview.html"));
 });
 app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "admin", "dashboard", "salesOrderSummary", "index.html"));
+  res.sendFile(path.join(__dirname, "public", "html", "salesSummary.html"));
 });
 
 const PORT = process.env.PORT || 3000;

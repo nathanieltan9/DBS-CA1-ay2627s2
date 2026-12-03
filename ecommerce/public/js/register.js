@@ -1,11 +1,27 @@
+// Registration form, adapted from the original page.
+const passwordField = document.getElementById("password");
+const confirmField = document.getElementById("confirmPassword");
+document.getElementById("dob").max = Site.today();
+function checkPassword() {
+  const mismatch = Boolean(confirmField.value && confirmField.value !== passwordField.value);
+  confirmField.setCustomValidity(mismatch ? "Your passwords do not match." : "");
+  confirmField.setAttribute("aria-invalid", String(mismatch));
+  const help = document.getElementById("confirmHelp");
+  help.hidden = !mismatch;
+  help.textContent = mismatch ? "Your passwords do not match." : "";
+}
+passwordField.addEventListener("input", checkPassword);
+confirmField.addEventListener("input", checkPassword);
+
 function showMessage(msg, type) {
   const el = document.getElementById("message");
-  el.textContent = msg;
-  el.className = "message " + type;
+  Site.message(el, msg, type);
 }
 
 document.getElementById("registerForm").addEventListener("submit", async function (e) {
   e.preventDefault();
+  checkPassword();
+  if (!e.target.reportValidity()) return;
 
   const username = document.getElementById("username").value.trim();
   const email    = document.getElementById("email").value.trim();
@@ -14,11 +30,6 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   const password = document.getElementById("password").value;
   const btn      = document.getElementById("registerBtn");
 
-  console.log("=== REGISTER FORM SUBMIT ===");
-  console.log("Username:", username);
-  console.log("Email:", email);
-  console.log("DOB:", dob);
-  console.log("Gender:", gender);
 
   // Front-end validation
   if (!username || !email || !dob || !gender || !password) {
@@ -35,7 +46,6 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   btn.textContent = "Registering...";
 
   try {
-    console.log("Sending POST to /api/auth/register");
 
     const response = await fetch("/api/auth/register", {
       method: "POST",
@@ -49,9 +59,7 @@ document.getElementById("registerForm").addEventListener("submit", async functio
       })
     });
 
-    console.log("Response status:", response.status);
     const data = await response.json();
-    console.log("Response data:", data);
 
     if (data.success) {
       showMessage(
@@ -64,7 +72,7 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     } else {
       showMessage(data.message || "Registration failed. Please try again.", "error");
       btn.disabled = false;
-      btn.textContent = "Register";
+      btn.textContent = "Create account";
     }
 
   } catch (err) {
@@ -74,6 +82,6 @@ document.getElementById("registerForm").addEventListener("submit", async functio
       "error"
     );
     btn.disabled = false;
-    btn.textContent = "Register";
+    btn.textContent = "Create account";
   }
 });

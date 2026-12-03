@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#324d38">
+  <title>My reviews | HydroMax</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+  <script src="/js/previewData.js" defer></script>
+  <script src="/js/reviews.js" defer></script>
+  <script src="/js/myReviews.js" defer></script>
+</head>
+<body class="" data-page="reviews">
+  <div id="siteHeader"></div>
+<main id="main" class="surface"><div class="container page-space"><div class="page-heading"><div><h1>My Reviews</h1><p>View and manage the reviews you have written.</p></div><a class="button button-primary" href="/review/create/"><span data-icon="pen"></span>Write a review</a></div><div id="message" hidden></div><div class="review-toolbar"><div class="search-field"><label class="sr-only" for="reviewSearch">Search your reviews</label><span data-icon="search"></span><input type="search" id="reviewSearch" placeholder="Search your reviews…"></div><select id="ratingFilter" aria-label="Filter by rating"><option value="">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select><select id="reviewSort" aria-label="Sort reviews"><option value="recent">Recently updated</option><option value="oldest">Oldest first</option><option value="rating">Highest rated</option></select></div><div class="result-meta"><span id="reviewCount" role="status">Loading reviews…</span></div><div id="reviewList" class="review-list" aria-live="polite"></div></div></main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

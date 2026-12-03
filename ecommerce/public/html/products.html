@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Products – HydroMax Shop</title>
+  <link rel="stylesheet" href="/css/site.css"/>
+</head>
+<body data-page="products">
+
+  <div id="siteHeader"></div>
+  <main id="main">
+  <div id="catalogView">
+
+  <!-- Page Header -->
+  <div class="page-header catalog-hero">
+    <div class="page-header-inner container hero-inner">
+      <h1>Our Products</h1>
+      <p>Discover our range of premium stainless steel bottles</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <section id="collection" class="main-content container catalog-section">
+    <div class="catalog-layout">
+    <aside class="catalog-filters" aria-labelledby="filterHeading">
+      <h2 id="filterHeading">Filter products</h2>
+
+    <!-- Search & Filter Bar -->
+    <div class="filter-bar">
+      <div class="search-field">
+      <label class="field-label" for="searchInput">Search products</label>
+      <span data-icon="search"></span>
+      <input type="search" id="searchInput" placeholder="Search products…" class="search-input"/>
+      </div>
+      <div class="field">
+      <label class="field-label" for="categoryFilter">Product category</label>
+      <select id="categoryFilter" class="filter-select">
+        <option value="">All Categories</option>
+        <option value="Classic Bottle">Classic Bottle</option>
+        <option value="Insulated Bottle">Insulated Bottle</option>
+        <option value="Sports Bottle">Sports Bottle</option>
+        <option value="Tumbler">Tumbler</option>
+        <option value="Kids Bottle">Kids Bottle</option>
+        <option value="Infuser Bottle">Infuser Bottle</option>
+        <option value="Flask">Flask</option>
+        <option value="Travel Bottle">Travel Bottle</option>
+        <option value="Filtered Bottle">Filtered Bottle</option>
+        <option value="Corporate Gift">Corporate Gift</option>
+        <option value="Premium Bottle">Premium Bottle</option>
+        <option value="Tea Bottle">Tea Bottle</option>
+        <option value="Eco Bottle">Eco Bottle</option>
+      </select>
+      </div>
+      <div class="field">
+      <label class="field-label" for="sortFilter">Sort products</label>
+      <select id="sortFilter" class="filter-select">
+        <option value="default">Sort By: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A–Z</option>
+      </select>
+      </div>
+    </div>
+    <button id="clearFilters" class="text-button" type="button">Clear filters</button>
+    </aside>
+    <div class="catalog-results">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar result-meta">
+      <span id="productCount" role="status">Loading products...</span>
+    </div>
+
+    <!-- Message -->
+    <div id="message" hidden></div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid" aria-live="polite" aria-busy="true">
+      <!-- Skeleton loaders -->
+      <div class="product-card skeleton"></div>
+      <div class="product-card skeleton"></div>
+      <div class="product-card skeleton"></div>
+      <div class="product-card skeleton"></div>
+      <div class="product-card skeleton"></div>
+      <div class="product-card skeleton"></div>
+    </div>
+
+    <div id="catalogEmpty" hidden></div>
+    </div>
+    </div>
+  </section>
+  </div>
+  <div id="detailView" class="container page-space" hidden><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/product/retrieve/">Products</a><span data-icon="chevron"></span><span id="detailBreadcrumb">Product details</span></nav><div id="detailContent" aria-live="polite"></div></div>
+  </main>
+  <dialog id="commentDeleteDialog" class="dialog" aria-labelledby="commentDeleteTitle"><h2 id="commentDeleteTitle">Delete your comment?</h2><p>Your comment will be replaced with a deleted placeholder. Replies from other members will stay in the conversation.</p><div class="form-actions"><button id="cancelCommentDelete" class="button" type="button">Keep comment</button><button id="confirmCommentDelete" class="button button-danger" type="button">Delete comment</button></div></dialog>
+
+  <footer class="footer" id="siteFooter">
+    <p>© 2026 HydroMax Shop · ST0525 Database Systems CA1</p>
+  </footer>
+
+  <script src="/js/site.js" defer></script>
+  <script src="/js/previewData.js" defer></script>
+  <script src="/js/products.js" defer></script>
+</body>
+</html>

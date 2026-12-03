@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#324d38">
+  <title>Write a review | HydroMax</title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+  <script src="/js/previewData.js" defer></script>
+  <script src="/js/reviews.js" defer></script>
+  <script src="/js/createReview.js" defer></script>
+</head>
+<body class="" data-page="create">
+  <div id="siteHeader"></div>
+<main id="main" class="surface"><div class="container page-space"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/review/retrieve/all/">My reviews</a><span data-icon="chevron"></span><span>Write a review</span></nav><div class="page-heading"><div><h1>Create Review</h1><p>Share your rating and experience with a product.</p></div></div><div id="pageError" hidden></div><div id="reviewLayout" class="review-layout"><section class="panel" aria-label="Write a review"><form id="reviewForm" class="form-stack"><div class="field"><label for="productSelect">Product</label><select id="productSelect" required><option value="">Choose a product</option></select></div><div id="selectedProduct" hidden></div><fieldset class="rating-field"><legend>Your rating</legend><div class="rating-options" id="ratingOptions"><label class="star-choice"><input type="radio" name="rating" value="1" aria-label="1 star" required><span aria-hidden="true">★</span></label><label class="star-choice"><input type="radio" name="rating" value="2" aria-label="2 stars" required><span aria-hidden="true">★</span></label><label class="star-choice"><input type="radio" name="rating" value="3" aria-label="3 stars" required><span aria-hidden="true">★</span></label><label class="star-choice"><input type="radio" name="rating" value="4" aria-label="4 stars" required><span aria-hidden="true">★</span></label><label class="star-choice"><input type="radio" name="rating" value="5" aria-label="5 stars" required><span aria-hidden="true">★</span></label><span id="ratingCaption" class="rating-caption">Choose a rating</span></div></fieldset><div class="field"><label for="reviewText">Your review</label><textarea id="reviewText" name="reviewText" placeholder="What do you like about it? How does it fit into your day?" maxlength="2000" required aria-describedby="reviewHelp reviewCounter"></textarea><div class="field-meta"><span id="reviewHelp">Maximum 2,000 characters.</span><span id="reviewCounter">0 / 2,000</span></div></div><div id="formMessage" hidden></div><div class="form-actions"><a class="button secondary-action" href="/review/retrieve/all/">Cancel</a><button id="reviewSubmit" class="button button-primary" type="submit">Publish review</button></div></form></section></div></div></main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

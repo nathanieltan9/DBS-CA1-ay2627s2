@@ -1,4 +1,8 @@
-// public/auth/login/script.js
+// Sign-in form, adapted from the original page.
+
+if (new URLSearchParams(location.search).get("reason") === "session") {
+  showMessage(document.getElementById("message"), "Please sign in to continue.", "info");
+}
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -28,7 +32,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     if (!res.ok && res.status !== 401) {
       showMessage(msgEl, `Server error: ${res.status} ${res.statusText}`, "error");
       submitBtn.disabled = false;
-      submitBtn.textContent = "Login";
+      submitBtn.textContent = "Sign in";
       return;
     }
 
@@ -53,30 +57,17 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     } else {
       showMessage(msgEl, data.message || "Login failed. Please try again.", "error");
       submitBtn.disabled = false;
-      submitBtn.textContent = "Login";
+      submitBtn.textContent = "Sign in";
     }
 
   } catch (err) {
     console.error("Login error:", err);
     showMessage(msgEl, "Cannot connect to server. Is the app running?", "error");
     submitBtn.disabled = false;
-    submitBtn.textContent = "Login";
+    submitBtn.textContent = "Sign in";
   }
 });
 
 function showMessage(el, msg, type) {
-  el.textContent = msg;
-  el.className = `message ${type}`;
-}
-
-function copyText(value, fieldId) {
-  document.getElementById(fieldId).value = value;
-  navigator.clipboard.writeText(value).catch(() => {
-    const el = document.createElement("textarea");
-    el.value = value;
-    document.body.appendChild(el);
-    el.select();
-    document.execCommand("copy");
-    document.body.removeChild(el);
-  });
+  Site.message(el, msg, type);
 }

@@ -4,89 +4,53 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Admin Dashboard – HydroMax Shop</title>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="/css/site.css"/>
 </head>
-<body>
+<body data-page="dashboard">
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="nav-icon">💧</span>
-      <span>HydroMax Shop</span>
-    </div>
-    <div class="nav-links">
-      <span class="nav-welcome">Admin: <strong id="navUsername">Admin</strong></span>
-      <button class="btn-logout" onclick="logout()">Logout</button>
-    </div>
-  </nav>
+  <div id="siteHeader"></div>
 
   <!-- Page Layout -->
   <div class="dashboard-layout">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <span class="sidebar-icon">🏠</span>
-        <span>Dashboard Menu</span>
-      </div>
-      <ul class="sidebar-menu">
-        <li class="sidebar-item active">
-          <span class="sidebar-item-icon">📊</span>
-          <span>Sales Order Summary</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">📦</span>
-          <span>Products</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">👥</span>
-          <span>Members</span>
-        </li>
-        <li class="sidebar-item">
-          <span class="sidebar-item-icon">🛒</span>
-          <span>Orders</span>
-        </li>
-      </ul>
-    </aside>
-
     <!-- Main Dashboard Content -->
-    <main class="dashboard-main">
+    <main id="main" class="dashboard-main container page-space dashboard-heading">
 
       <!-- Page Title -->
-      <div class="page-title-bar">
+      <div class="page-title-bar page-heading">
         <div>
           <h1 class="page-title">Sales Order Summary</h1>
           <p class="page-subtitle">Filter, sort and analyse sales data across all orders</p>
         </div>
         <div class="title-actions">
-          <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+          <button id="exportBtn" type="button" class="btn-export button" disabled>⬇ Export CSV</button>
         </div>
       </div>
 
       <!-- Summary Stat Cards -->
-      <div class="stat-cards">
-        <div class="stat-card">
+      <div class="stat-cards dashboard-kpis" aria-label="Sales summary">
+        <div class="stat-card kpi">
           <div class="stat-icon" style="background:#e8f4fd;">📋</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalOrders">–</div>
             <div class="stat-label">Total Orders</div>
           </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card kpi">
           <div class="stat-icon" style="background:#d4edda;">💰</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalRevenue">–</div>
             <div class="stat-label">Total Revenue</div>
           </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card kpi">
           <div class="stat-icon" style="background:#fff3cd;">👤</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalCustomers">–</div>
             <div class="stat-label">Customers</div>
           </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card kpi">
           <div class="stat-icon" style="background:#f8d7da;">📈</div>
           <div class="stat-info">
             <div class="stat-value" id="statAvgOrder">–</div>
@@ -96,19 +60,20 @@
       </div>
 
       <!-- Filter Panel -->
-      <div class="filter-panel">
-        <div class="filter-panel-header">
-          <h2 class="filter-panel-title">
+      <div class="filter-panel panel dashboard-filters">
+        <div class="filter-panel-header panel-header">
+          <h2 id="filterTitle" class="filter-panel-title">
             <span>🔍</span> Filter &amp; Sort
           </h2>
-          <button class="btn-reset" onclick="resetFilters()">↺ Reset Filters</button>
+          <button id="resetFilters" type="button" class="btn-reset text-button">↺ Reset Filters</button>
         </div>
 
+        <form id="summaryFilters">
         <div class="filter-grid">
 
           <!-- Start Date -->
-          <div class="filter-group">
-            <label class="filter-label">Start Date</label>
+          <div class="filter-group field">
+            <label class="filter-label" for="startDate">Start Date</label>
             <input
               type="date"
               id="startDate"
@@ -117,8 +82,8 @@
           </div>
 
           <!-- End Date -->
-          <div class="filter-group">
-            <label class="filter-label">End Date</label>
+          <div class="filter-group field">
+            <label class="filter-label" for="endDate">End Date</label>
             <input
               type="date"
               id="endDate"
@@ -127,8 +92,8 @@
           </div>
 
           <!-- Product Category -->
-          <div class="filter-group">
-            <label class="filter-label">Product Category</label>
+          <div class="filter-group field">
+            <label class="filter-label" for="productCategory">Product Category</label>
             <select id="productCategory" class="filter-input">
               <option value="">All Categories</option>
               <option value="Classic Bottle">Classic Bottle</option>
@@ -148,8 +113,8 @@
           </div>
 
           <!-- Sort By -->
-          <div class="filter-group">
-            <label class="filter-label">Sort By</label>
+          <div class="filter-group field">
+            <label class="filter-label" for="sortBy">Sort By</label>
             <select id="sortBy" class="filter-input">
               <option value="order_date">Order Date (Latest First)</option>
               <option value="total_amount">Total Amount (Highest First)</option>
@@ -159,8 +124,8 @@
           </div>
 
           <!-- Gender (bonus filter) -->
-          <div class="filter-group">
-            <label class="filter-label">Gender</label>
+          <div class="filter-group field">
+            <label class="filter-label" for="genderFilter">Gender</label>
             <select id="genderFilter" class="filter-input">
               <option value="">All Genders</option>
               <option value="M">Male</option>
@@ -169,8 +134,8 @@
           </div>
 
           <!-- Status Filter -->
-          <div class="filter-group">
-            <label class="filter-label">Order Status</label>
+          <div class="filter-group field">
+            <label class="filter-label" for="statusFilter">Order Status</label>
             <select id="statusFilter" class="filter-input">
               <option value="">All Statuses</option>
               <option value="COMPLETED">Completed</option>
@@ -183,59 +148,26 @@
 
         <!-- Search Button -->
         <div class="filter-actions">
-          <button class="btn-search" onclick="loadSummary()">
+          <button id="searchSummary" type="submit" class="btn-search button button-primary">
             🔍 Search
           </button>
         </div>
+          <div id="message" hidden></div>
+        </form>
       </div>
-
-      <!-- Message -->
-      <div id="message" class="message hidden"></div>
 
       <!-- Results Table -->
-      <div class="table-panel">
-        <div class="table-panel-header">
-          <h2 class="table-panel-title">📋 Results</h2>
-          <span class="table-count" id="resultCount">No data loaded</span>
-        </div>
-
-        <div class="table-wrapper">
-          <table class="data-table" id="summaryTable">
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="summaryTableBody">
-              <tr>
-                <td colspan="10" class="table-placeholder">
-                  <div class="placeholder-content">
-                    <div class="placeholder-icon">📊</div>
-                    <p>Use the filters above and click <strong>Search</strong> to load data.</p>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <section class="panel table-panel" aria-labelledby="resultsTitle"><div class="panel-header"><div><h2 id="resultsTitle">Customer sales summary</h2><p>One row per customer, across matching orders.</p></div><span id="resultCount" class="badge" role="status">Loading…</span></div><div class="table-wrapper" tabindex="0" role="region" aria-label="Customer sales results; scroll horizontally for more columns"><table id="summaryTable" class="data-table"><thead><tr><th scope="col">Customer</th><th scope="col">Gender</th><th scope="col">Age</th><th scope="col" class="numeric">Orders</th><th scope="col" class="numeric">Units</th><th scope="col" class="numeric">Order value</th><th scope="col" class="numeric">Avg. order</th><th scope="col">Latest order</th><th scope="col">Statuses</th></tr></thead><tbody id="summaryTableBody"></tbody></table></div><div class="table-footer"><span id="tableNote">Sales results</span><span>Amounts in SGD</span></div></section>
 
     </main>
   </div>
 
-  <footer class="footer">
-    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1 · Admin Panel</p>
+  <footer class="footer" id="siteFooter">
+    <p>© 2026 HydroMax Shop · ST0525 Database Systems CA1 · Admin Panel</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/js/site.js" defer></script>
+  <script src="/js/previewData.js" defer></script>
+  <script src="/js/salesSummary.js" defer></script>
 </body>
 </html>
