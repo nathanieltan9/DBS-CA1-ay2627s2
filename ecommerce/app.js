@@ -4,6 +4,10 @@ const path = require("path");
 
 const authRoutes = require("./routes/auth");
 const productRoutes = require("./routes/products");
+const reviewRoutes = require("./routes/reviews");
+const commentRoutes = require("./routes/comments");
+const salesRoutes = require("./routes/sales");
+const { errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -14,6 +18,12 @@ app.use(express.static(path.join(__dirname, "public")));
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/product", productRoutes);
+app.use("/api/review", reviewRoutes);
+app.use("/api/comment", commentRoutes);
+app.use("/api/admin", salesRoutes);
+app.use("/api", (req, res) => {
+  res.status(404).json({ success: false, message: "API endpoint not found." });
+});
 
 
 // Serve HTML pages
@@ -45,7 +55,13 @@ app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "html", "salesSummary.html"));
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+app.use(errorHandler);
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

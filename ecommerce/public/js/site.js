@@ -25,7 +25,9 @@ window.Site = (() => {
   };
   const icon = (name, cls = '') => `<svg class="icon ${cls}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.info}</svg>`;
   const user = () => ({id:Number(localStorage.getItem('memberId')) || 0, name:localStorage.getItem('username') || 'Member', admin:Number(localStorage.getItem('role')) === 1});
-  const money = value => new Intl.NumberFormat('en-SG', {style:'currency', currency:'SGD'}).format(Number(value) || 0);
+  const moneyFormatter = new Intl.NumberFormat('en-SG', {style:'currency', currency:'SGD'});
+  const money = value => moneyFormatter.formatToParts(Number(value) || 0)
+    .map(part => part.type === 'currency' ? 'S$' : part.value).join('');
   const date = value => {
     if (!value || !['string','number'].includes(typeof value)) return '—';
     const parsed=new Date(value);
@@ -61,7 +63,7 @@ window.Site = (() => {
     const token = localStorage.getItem('token');
     const response = await fetch(path, {...options, headers:{'Content-Type':'application/json', ...(token ? {Authorization:`Bearer ${token}`} : {}), ...options.headers}});
     const data = await response.json().catch(() => ({}));
-    if (!path.startsWith('/api/auth/') && [401,403].includes(response.status)) {
+    if (!path.startsWith('/api/auth/') && response.status===401) {
       ['token','memberId','username','role'].forEach(k => localStorage.removeItem(k));
       location.assign('/auth/login/?reason=session');
     }
@@ -85,8 +87,8 @@ window.Site = (() => {
   }
   function busy(button, active, pending = 'Saving…') {
     if (!button) return;
-    if (active) {button.dataset.original = button.innerHTML; button.disabled = true; button.innerHTML = `<span class="spinner" aria-hidden="true"></span>${escape(pending)}`;}
-    else {button.disabled = false; if (button.dataset.original) button.innerHTML = button.dataset.original;}
+    if (active) {if (!button.dataset.original) button.dataset.original = button.innerHTML; button.disabled = true; button.innerHTML = `<span class="spinner" aria-hidden="true"></span>${escape(pending)}`;}
+    else {button.disabled = false; if (button.dataset.original) {button.innerHTML = button.dataset.original; delete button.dataset.original;}}
   }
   function empty(title, description, link = '/product/retrieve/', action = 'Browse products') {
     return `<div class="empty-state">${icon('review')}<h2>${escape(title)}</h2><p>${escape(description)}</p>${link ? `<a class="button button-primary" href="${escape(link)}">${escape(action)}</a>` : ''}</div>`;

@@ -92,14 +92,13 @@
   </div>
   <div id="detailView" class="container page-space" hidden><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/product/retrieve/">Products</a><span data-icon="chevron"></span><span id="detailBreadcrumb">Product details</span></nav><div id="detailContent" aria-live="polite"></div></div>
   </main>
-  <dialog id="commentDeleteDialog" class="dialog" aria-labelledby="commentDeleteTitle"><h2 id="commentDeleteTitle">Delete your comment?</h2><p>Your comment will be replaced with a deleted placeholder. Replies from other members will stay in the conversation.</p><div class="form-actions"><button id="cancelCommentDelete" class="button" type="button">Keep comment</button><button id="confirmCommentDelete" class="button button-danger" type="button">Delete comment</button></div></dialog>
+  <dialog id="commentDeleteDialog" class="dialog" aria-labelledby="commentDeleteTitle"><h2 id="commentDeleteTitle">Delete your comment?</h2><p>Your comment will be replaced with a deleted placeholder. Replies from other members will stay in the conversation.</p><div id="commentDeleteMessage" hidden></div><div class="form-actions"><button id="cancelCommentDelete" class="button" type="button">Keep comment</button><button id="confirmCommentDelete" class="button button-danger" type="button">Delete comment</button></div></dialog>
 
   <footer class="footer" id="siteFooter">
     <p>© 2026 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
 
   <script src="/js/site.js" defer></script>
-  <script src="/js/previewData.js" defer></script>
   <script src="/js/products.js" defer></script>
 </body>
 </html>

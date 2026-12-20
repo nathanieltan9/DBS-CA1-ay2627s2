@@ -6,6 +6,7 @@ const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  connectionTimeoutMillis: 5000,
 });
 
 // Patch 1: Log all queries before executing
@@ -21,6 +22,7 @@ const toCamelCase = (str) =>
 
 const transformKeys = (obj) => {
   if (Array.isArray(obj)) return obj.map(transformKeys);
+  if (obj instanceof Date || Buffer.isBuffer(obj)) return obj;
   if (obj !== null && typeof obj === "object") {
     return Object.fromEntries(
       Object.entries(obj).map(([k, v]) => [toCamelCase(k), transformKeys(v)])
@@ -35,4 +37,4 @@ const query = async (text, params) => {
   return result;
 };
 
-module.exports = { query };
+module.exports = { query, pool };

@@ -1,4 +1,5 @@
 const productModel = require("../models/productModel");
+const reviewModel = require("../models/reviewModel");
 
 const getAllProducts = async (req, res) => {
   try {
@@ -10,17 +11,17 @@ const getAllProducts = async (req, res) => {
   }
 };
 
-const getProductById = async (req, res) => {
+const getProductById = async (req, res, next) => {
   try {
     const { id } = req.params;
     const data = await productModel.getProductWithReviews(id);
     if (!data.product) {
       return res.status(404).json({ success: false, message: "Product not found." });
     }
-    res.json({ success: true, ...data });
+    const eligible = await reviewModel.getReviewableProducts(req.user.id, id);
+    res.json({ success: true, ...data, canReview: eligible.length > 0 });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    next(err);
   }
 };
 
