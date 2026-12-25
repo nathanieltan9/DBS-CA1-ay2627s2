@@ -25,7 +25,6 @@ app.use("/api", (req, res) => {
   res.status(404).json({ success: false, message: "API endpoint not found." });
 });
 
-
 // Serve HTML pages
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "html", "login.html"));
@@ -52,7 +51,9 @@ app.get("/review/delete", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "html", "deleteReview.html"));
 });
 app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "html", "salesSummary.html"));
+  res.sendFile(
+    path.join(__dirname, "public", "html", "salesOrderSummary.html"),
+  );
 });
 
 app.use(errorHandler);

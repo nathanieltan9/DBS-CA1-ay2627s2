@@ -12,7 +12,7 @@ const findByUsername = async (username) => {
     FROM public.member m 
     JOIN public.member_role mr ON m.role = mr.id 
     WHERE m.username = $1`,
-    [username]
+    [username],
   );
   return result.rows[0];
 };
@@ -20,7 +20,7 @@ const findByUsername = async (username) => {
 const createMember = async (username, email, dob, hashedPassword, gender) => {
   const result = await query(
     "INSERT INTO public.member (username, email, dob, password, role, gender) VALUES ($1, $2, $3, $4, 2, $5) RETURNING id, username, email",
-    [username, email, dob, hashedPassword, gender]
+    [username, email, dob, hashedPassword, gender],
   );
   return result.rows[0];
 };

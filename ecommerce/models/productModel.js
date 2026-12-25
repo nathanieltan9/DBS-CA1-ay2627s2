@@ -7,7 +7,9 @@ const getAllProducts = async () => {
 };
 
 const getProductById = async (id) => {
-  const result = await query("SELECT * FROM public.product WHERE id = $1", [id]);
+  const result = await query("SELECT * FROM public.product WHERE id = $1", [
+    id,
+  ]);
   return result.rows[0];
 };
 

@@ -1,7 +1,11 @@
 // Sign-in form, adapted from the original page.
 
 if (new URLSearchParams(location.search).get("reason") === "session") {
-  showMessage(document.getElementById("message"), "Please sign in to continue.", "info");
+  showMessage(
+    document.getElementById("message"),
+    "Please sign in to continue.",
+    "info",
+  );
 }
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -30,7 +34,11 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
     // Check if response is ok
     if (!res.ok && res.status !== 401) {
-      showMessage(msgEl, `Server error: ${res.status} ${res.statusText}`, "error");
+      showMessage(
+        msgEl,
+        `Server error: ${res.status} ${res.statusText}`,
+        "error",
+      );
       submitBtn.disabled = false;
       submitBtn.textContent = "Sign in";
       return;
@@ -53,16 +61,22 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
           window.location.href = "/product/retrieve";
         }
       }, 1000);
-
     } else {
-      showMessage(msgEl, data.message || "Login failed. Please try again.", "error");
+      showMessage(
+        msgEl,
+        data.message || "Login failed. Please try again.",
+        "error",
+      );
       submitBtn.disabled = false;
       submitBtn.textContent = "Sign in";
     }
-
   } catch (err) {
     console.error("Login error:", err);
-    showMessage(msgEl, "Cannot connect to server. Is the app running?", "error");
+    showMessage(
+      msgEl,
+      "Cannot connect to server. Is the app running?",
+      "error",
+    );
     submitBtn.disabled = false;
     submitBtn.textContent = "Sign in";
   }

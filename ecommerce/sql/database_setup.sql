@@ -423,6 +423,54 @@ BEGIN
 END;
 $$;
 
+-- Optional comment editing: only the author may edit an active comment or reply.
+-- Keep the author, review, parent link, and creation time unchanged.
+CREATE OR REPLACE FUNCTION public.update_comment(
+    p_member_id INTEGER, p_comment_id INTEGER, p_comment_text TEXT
+)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_review_id INTEGER;
+    v_comment public.comment%ROWTYPE;
+    v_text TEXT;
+BEGIN
+    PERFORM public._ca1_require_member(p_member_id);
+    IF p_comment_id IS NULL OR p_comment_id <= 0 THEN
+        RAISE EXCEPTION 'A valid comment ID is required.' USING ERRCODE = '22023';
+    END IF;
+    v_text := regexp_replace(p_comment_text, '^[[:space:]]+|[[:space:]]+$', '', 'g');
+    IF v_text IS NULL OR char_length(v_text) NOT BETWEEN 1 AND 1000 THEN
+        RAISE EXCEPTION 'Comment text must contain 1 to 1000 characters.' USING ERRCODE = '22023';
+    END IF;
+    SELECT c.review_id INTO v_review_id
+    FROM public.comment AS c WHERE c.id = p_comment_id;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Comment not found.' USING ERRCODE = 'P0002';
+    END IF;
+    PERFORM 1 FROM public.review AS r WHERE r.id = v_review_id FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Comment not found.' USING ERRCODE = 'P0002';
+    END IF;
+    SELECT c.* INTO v_comment
+    FROM public.comment AS c WHERE c.id = p_comment_id FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Comment not found.' USING ERRCODE = 'P0002';
+    END IF;
+    IF v_comment.member_id <> p_member_id THEN
+        RAISE EXCEPTION 'You may edit only your own comments.' USING ERRCODE = '42501';
+    END IF;
+    IF v_comment.deleted_at IS NOT NULL THEN
+        RAISE EXCEPTION 'Deleted comments cannot be edited.' USING ERRCODE = '22023';
+    END IF;
+    UPDATE public.comment AS c
+    SET comment_text = v_text
+    WHERE c.id = p_comment_id;
+    RETURN p_comment_id;
+END;
+$$;
+
 -- 8. ADMIN SALES SUMMARY: all joins/filtering/grouping/sorting/totals happen here.
 -- Output JSON has {rows: [...], summary: {...}}; zero results still return zero totals.
 -- Rows group by customer. Orders without a member appear as "Unassigned customer".
@@ -602,6 +650,7 @@ BEGIN
         'public.create_comment(integer,integer,text,integer)',
         'public.get_comments(integer)',
         'public.delete_comment(integer,integer)',
+        'public.update_comment(integer,integer,text)',
         'public.get_sale_order_summary(integer,date,date,text,text,text,text,text,integer,integer)',
         'public.get_product_reviews(integer)',
         'public._ca1_require_member(integer)'
@@ -613,7 +662,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Function list: 8 required functions and 2 supporting functions.
+-- Function list: 8 required functions, optional comment editing, and 2 helpers.
 SELECT p.proname AS function_name,
        pg_get_function_identity_arguments(p.oid) AS parameters,
        pg_get_function_result(p.oid) AS returns
@@ -622,12 +671,12 @@ JOIN pg_namespace AS n ON n.oid = p.pronamespace
 WHERE n.nspname = 'public'
   AND p.proname IN (
       'create_review', 'update_review', 'delete_review', 'get_reviews',
-      'create_comment', 'get_comments', 'delete_comment',
+      'create_comment', 'get_comments', 'delete_comment', 'update_comment',
       'get_sale_order_summary', 'get_product_reviews', '_ca1_require_member'
   )
 ORDER BY p.proname;
 
-SELECT 'Database tables, 8 required functions, and 2 helpers are installed and verified.' AS result,
+SELECT 'Database tables, 8 required functions, optional comment editing, and 2 helpers are installed and verified.' AS result,
        current_database() AS database_name,
        to_regclass('public.review') IS NOT NULL AS review_table_exists,
        to_regclass('public.comment') IS NOT NULL AS comment_table_exists;
