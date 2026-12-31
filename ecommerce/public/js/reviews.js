@@ -52,6 +52,15 @@ window.ReviewPages = (() => {
         "Your review and its comments were deleted.",
         "success",
       );
+    if (["created", "updated", "deleted"].some((key) => query.has(key))) {
+      ["created", "updated", "deleted"].forEach((key) => query.delete(key));
+      const search = query.toString();
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + (search ? "?" + search : "") + location.hash,
+      );
+    }
     const discussions = new Map(),
       expanded = new Set(),
       loading = new Map();
@@ -63,14 +72,15 @@ window.ReviewPages = (() => {
       if (loading.has(reviewId)) return loading.get(reviewId);
       const request = (async () => {
         const data = await Site.api("/api/comment/retrieve/" + reviewId);
-        discussions.set(reviewId, data.comments);
+        const comments = ReviewComments.visible(data.comments);
+        discussions.set(reviewId, comments);
         const details = $('[data-review-comments="' + reviewId + '"]'),
           review = mine.find((r) => r.id === reviewId);
         if (details && review) {
           $("summary", details).textContent =
-            "View comments (" + data.comments.length + ")";
+            "View comments (" + comments.length + ")";
           $(".review-discussion-content", details).innerHTML =
-            ReviewComments.markup({ ...review, comments: data.comments });
+            ReviewComments.markup({ ...review, comments });
         }
       })().finally(() => loading.delete(reviewId));
       loading.set(reviewId, request);
@@ -282,7 +292,9 @@ window.ReviewPages = (() => {
       return;
     }
     const data = await Site.api("/api/comment/retrieve/" + id);
-    const count = data.comments.length;
+    const count = data.comments.filter(
+      (comment) => !comment.deletedAt && !comment.isDeleted,
+    ).length;
     $("#deleteContent").innerHTML =
       `<p>Deleting this review will also remove its <strong>${count} comment${count === 1 ? "" : "s"}</strong> and replies. This action cannot be undone.</p><div class="delete-summary">${productSummary(review.productId)}<div style="margin-top:18px">${Site.stars(review.rating)}</div><p class="review-card-text">${esc(review.reviewText)}</p><small class="muted">Last updated: ${Site.dateTime(review.updatedAt)}</small></div><form id="deleteReviewForm"><label class="checkbox-label"><input id="confirmDeletion" type="checkbox" required><span>I understand that this review and its comments will be removed.</span></label><div id="deleteMessage" hidden></div><div class="form-actions"><a class="button secondary-action" href="/review/retrieve/all/">Keep my review</a><button id="deleteReviewBtn" class="button button-danger" type="submit" disabled>Delete review</button></div></form>`;
     $("#confirmDeletion").addEventListener(

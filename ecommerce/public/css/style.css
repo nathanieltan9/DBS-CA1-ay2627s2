@@ -1150,10 +1150,6 @@ textarea {
   padding: 0;
   font-size: 0.8125rem;
 }
-.deleted-comment {
-  color: var(--muted);
-  font-style: italic;
-}
 .comment-form {
   margin-top: 16px;
 }

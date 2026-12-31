@@ -2,8 +2,28 @@
 window.ReviewComments = (() => {
   const $ = Site.$,
     esc = Site.escape;
+  function visible(comments = []) {
+    const byId = new Map(comments.map((comment) => [comment.id, comment]));
+    return comments
+      .filter((comment) => !comment.deletedAt && !comment.isDeleted)
+      .map((comment) => {
+        let parentId = comment.parentCommentId;
+        const visited = new Set([comment.id]);
+        while (parentId !== null) {
+          const parent = byId.get(parentId);
+          if (!parent || visited.has(parentId)) {
+            parentId = null;
+            break;
+          }
+          if (!parent.deletedAt && !parent.isDeleted) break;
+          visited.add(parentId);
+          parentId = parent.parentCommentId;
+        }
+        return { ...comment, parentCommentId: parentId };
+      });
+  }
   function markup(review) {
-    const comments = review.comments || [],
+    const comments = visible(review.comments),
       own = review.memberId === Site.user().id;
     return `<section class="comment-section" data-review-discussion="${review.id}" aria-label="Comments on ${esc(review.memberUsername)}'s review"><h3>${comments.length} comment${comments.length === 1 ? "" : "s"}</h3>${comments.length ? commentsMarkup(review, comments) : '<p class="comment-author-note">No comments yet.</p>'}${own ? "" : commentForm(review.id, null)}</section>`;
   }
@@ -32,9 +52,9 @@ window.ReviewComments = (() => {
       if (visited.has(c.id)) continue;
       visited.add(c.id);
       const own = c.memberId === Site.user().id,
-        mayReply = !c.deletedAt && !(review.memberId === Site.user().id && own);
+        mayReply = !(review.memberId === Site.user().id && own);
       output.push(
-        `<article class="comment" style="--depth:${Math.min(depth, 3)}" id="comment-item-${c.id}"><div class="comment-header">${Site.avatar(c.memberUsername)}<strong>${esc(c.memberUsername)}</strong>${c.memberId === review.memberId ? '<span class="badge badge-teal">Author</span>' : ""}<time datetime="${esc(c.createdAt)}">${Site.date(c.createdAt)}</time></div><p class="comment-text${c.deletedAt ? " deleted-comment" : ""}">${c.deletedAt ? "Comment deleted" : esc(c.commentText)}</p><div class="comment-actions">${mayReply ? `<button type="button" class="text-button" data-reply="${c.id}">Reply</button>` : ""}${own && !c.deletedAt ? `<button type="button" class="text-button" data-edit-comment="${c.id}">Edit</button><button type="button" class="text-button danger-text" data-delete-comment="${c.id}">Delete</button>` : ""}</div>${own && !c.deletedAt ? editForm(review.id, c) : ""}${mayReply ? `<div id="reply-box-${c.id}" hidden>${commentForm(review.id, c.id)}</div>` : ""}</article>`,
+        `<article class="comment" style="--depth:${Math.min(depth, 3)}" id="comment-item-${c.id}"><div class="comment-header">${Site.avatar(c.memberUsername)}<strong>${esc(c.memberUsername)}</strong>${c.memberId === review.memberId ? '<span class="badge badge-teal">Author</span>' : ""}<time datetime="${esc(c.createdAt)}">${Site.date(c.createdAt)}</time></div><p class="comment-text">${esc(c.commentText)}</p><div class="comment-actions">${mayReply ? `<button type="button" class="text-button" data-reply="${c.id}">Reply</button>` : ""}${own ? `<button type="button" class="text-button" data-edit-comment="${c.id}">Edit</button><button type="button" class="text-button danger-text" data-delete-comment="${c.id}">Delete</button>` : ""}</div>${own ? editForm(review.id, c) : ""}${mayReply ? `<div id="reply-box-${c.id}" hidden>${commentForm(review.id, c.id)}</div>` : ""}</article>`,
       );
       (children.get(c.id) || [])
         .slice()
@@ -165,7 +185,7 @@ window.ReviewComments = (() => {
         return;
       }
       $("#commentDeleteDialog").close();
-      Site.toast("Comment deleted. Replies were kept.");
+      Site.toast("Comment deleted.");
       try {
         await refresh(pendingComment.reviewId);
       } catch (error) {
@@ -178,5 +198,5 @@ window.ReviewComments = (() => {
       }
     });
   }
-  return { markup, bind };
+  return { markup, bind, visible };
 })();

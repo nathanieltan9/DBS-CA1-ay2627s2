@@ -98,12 +98,12 @@ Replace `REVIEW_ID` with a review belonging to the signed-in customer, or use th
 - Customers can edit or delete only their own reviews. Deleting a review removes its entire comment thread.
 - Other members can add top-level comments without purchasing the product. A review author can reply to another member's comment but cannot post a top-level comment on their own review or reply directly to their own comment on that review.
 - Members can edit or delete only their own active comments and replies. Comment text is limited to 1 to 1,000 characters.
-- Deleting an individual comment clears its text and leaves a deleted placeholder so existing replies stay readable. New replies directly to a deleted comment are rejected.
+- Deleting an individual comment clears its text in the database and removes it from the displayed discussion and comment count. Existing replies stay readable without a deleted placeholder. New replies directly to a deleted comment are rejected.
 - Discussions appear on the product page and under **View comments** on My Reviews.
 
 This assignment implementation uses the restored purchase records. It has no cart, checkout, payment or order-creation flow, so a new account cannot immediately create reviews.
 
-The final database backup also preserves the three clearly labelled `Demo:` comments added for the demonstration. A fresh setup from the three SQL files starts without reviews or comments.
+The final database backup preserves the reviews, comments and replies in their final state, including any remaining demonstration comments. A fresh setup from the three SQL files starts without reviews or comments.
 
 ### Administrator dashboard
 
@@ -136,7 +136,7 @@ The assignment appendix uses pgAdmin 4's **Backup** dialog:
 
 1. Right-click the final database and choose **Backup**.
 2. Set the filename to `functions_&_stored_procedures.sql` and select **Plain** format.
-3. In **Data Options**, turn **Only schemas** on, turn **Blobs/Large objects** off, and turn on every option in the **Do not save** section, as shown in the appendix.
+3. In **Data Options**, turn **Only schemas** on and **Blobs/Large objects** off. Follow the appendix's **Do not save** settings for ownership, privileges and similar metadata. If your newer pgAdmin version also lists **Schema** or **Data** there, keep **Do not save Schema** off so function definitions are included; **Only schemas** already excludes table data.
 4. Create the backup and open the result in a text editor to confirm it is readable SQL.
 5. Include it in the repository and the final commit. Check that it contains all eleven application functions, including `update_comment` and the two helpers.
 
